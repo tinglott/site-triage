@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Site Triage Agent — Free Website Audit | AI Command Center</title>
+<meta name="description" content="Free website audit for small businesses: SEO, accessibility, speed and AI-search checks, ranked critical to minor with plain-language fixes.">
+<link rel="canonical" href="https://tinglott.github.io/site-triage/">
+<meta property="og:title" content="Site Triage Agent — Free Website Audit">
+<meta property="og:description" content="Audit your website like a nurse triages: critical first, with a fix for each problem. Free from ARTISY / AI Command Center.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shop.artistrystore.com/favicon.ico">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Site Triage Agent","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"ARTISY","url":"https://shop.artistrystore.com"}}</script>
+<style>
+:root{--bg:#f6f9f9;--card:#fff;--ink:#12262b;--mute:#5a6e73;--line:#d5e0e2;--crit:#c23b3b;--ser:#b87503;--min:#2a6f97;--ok:#2e8b57;--btn:#12262b;--btnt:#fff;--accent:#b4421f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a1d;--card:#15262a;--ink:#e6f0f1;--mute:#93a9ad;--line:#26393d;--crit:#ef7a7a;--ser:#e8ab3c;--min:#6fb3d9;--ok:#5cc08a;--btn:#e6f0f1;--btnt:#0e1a1d;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:780px;margin:0 auto;padding:20px 16px 56px}
+h1{font:700 2rem/1.15 Georgia,serif;margin:8px 0 6px}h2{font:700 1.25rem/1.3 Georgia,serif;margin:0 0 8px}h3{margin:14px 0 6px}
+p{margin:0 0 12px}.mute{color:var(--mute)}.small{font-size:.92rem}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.badge{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.85rem}
+.tabs{display:flex;gap:6px;margin:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;font:600 1rem system-ui;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--min);outline-offset:2px}
+textarea{width:100%;min-height:150px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:13px/1.4 ui-monospace,Menlo,monospace}
+input[type=url]{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:1rem system-ui}
+label{font-weight:700;display:block;margin:14px 0 6px}
+.btn{background:var(--btn);color:var(--btnt);border:0;border-radius:8px;padding:12px 18px;font:600 1rem system-ui;cursor:pointer;margin:10px 8px 10px 0;text-decoration:none;display:inline-block}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.accent{background:var(--accent);color:#fff}
+.score{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.score div{flex:1;min-width:110px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px;text-align:center}
+.score b{display:block;font:700 1.9rem Georgia,serif}
+.f{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+.f.c{border-left-color:var(--crit)}.f.s{border-left-color:var(--ser)}.f.m{border-left-color:var(--min)}.f.o{border-left-color:var(--ok)}
+.f b.title{display:block;font-size:1.05rem}.tag{font-weight:800;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+.c .tag{color:var(--crit)}.s .tag{color:var(--ser)}.m .tag{color:var(--min)}.o .tag{color:var(--ok)}
+.why,.fix{margin-top:6px}.fix{background:var(--bg);border-radius:8px;padding:10px 12px}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5px;border-radius:4px;word-break:break-word}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font:12.5px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.promo{border:2px solid var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.grid a{color:var(--ink);text-decoration:none}
+[hidden]{display:none!important}
+@media print{.tabs,.no-print{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<main>
+<span class="badge">FREE TOOL · AI COMMAND CENTER</span>
+<h1>🩺 Site Triage Agent</h1>
+<p class="mute">Audit your website the way a nurse triages: <b>critical first</b>, then serious, then minor — with a plain-language fix for each problem, so you learn how to fix what is wrong.</p>
+
+<div class="hero">
+<h2>How it works</h2>
+<p>1. Enter your website address <b>or</b> paste a page's HTML. &nbsp; 2. Run triage. &nbsp; 3. Fix critical items first, then re-run to watch your score climb.</p>
+<p class="small mute">Checks: SEO · accessibility · speed signals · AI-search readiness · trust &amp; conversion basics. This checks one page's source in your browser — nothing is uploaded to us. It can't see live speed, redirects, robots.txt or backlinks; the full agent blueprint tab adds those.</p>
+</div>
+
+<div class="tabs" role="tablist" aria-label="Site Triage">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1">Audit a page</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2">Learn the fixes</button>
+<button role="tab" id="t3" aria-selected="false" aria-controls="p3">Full agent blueprint</button>
+</div>
+
+<section id="p1" role="tabpanel" aria-labelledby="t1">
+<label for="url">Your website address</label>
+<input type="url" id="url" placeholder="https://yourbusiness.com" autocomplete="url">
+<button class="btn accent" id="fetch">Fetch &amp; audit</button>
+<p class="small mute" id="fetchNote">Some sites block browser fetching. If that happens, use paste below: open your page, right-click → View page source, copy all, paste here.</p>
+
+<label for="src">…or paste page HTML</label>
+<textarea id="src" placeholder="Paste HTML here (view-source copy)"></textarea>
+<div class="no-print">
+<button class="btn" id="run">Run triage</button>
+<button class="btn alt" id="demo">Try a broken sample</button>
+<button class="btn alt" id="good">Try a healthy sample</button>
+</div>
+
+<div id="out" hidden>
+<h2>Your triage report</h2>
+<div class="score">
+<div><b id="scoreNum">–</b>Health score / 100</div>
+<div><b id="nc">0</b>Critical</div>
+<div><b id="ns">0</b>Serious</div>
+<div><b id="nm">0</b>Minor</div>
+<div><b id="nok">0</b>Passing</div>
+</div>
+<p id="verdict" class="card"></p>
+<div id="list"></div>
+<div class="no-print">
+<button class="btn" id="copy">Copy fixes as an agent prompt</button>
+<button class="btn alt" id="download">Download report (.md)</button>
+<button class="btn alt" id="print">Print / save PDF</button>
+</div>
+<p class="mute" id="note"></p>
+</div>
+</section>
+
+<section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+<h2>Learn the fixes — plain language</h2>
+<div class="card"><h3>🔴 Critical = fix today</h3><p>These can hide your page from Google or break it on phones: <code>noindex</code>, missing title, missing mobile viewport, broken structured data, insecure resources. One critical fix often matters more than twenty minor ones.</p></div>
+<div class="card"><h3>🟠 Serious = fix this week</h3><p>These hurt ranking, sharing, or real visitors: no meta description, multiple H1s, images without alt text or size, no canonical, render-blocking scripts, no contact path. Work top-down; re-run triage after each batch.</p></div>
+<div class="card"><h3>🔵 Minor = polish when you can</h3><p>Question headings for AI search, Open Graph tags, lazy-loaded images, descriptive link text, favicon. Small things that make shares look professional and help AI answers quote you.</p></div>
+<div class="card"><h3>Where do I edit?</h3><p><b>WordPress:</b> Yoast/RankMath box under the editor for title/description; Customizer for favicon/logo; media library for alt text. <b>Wix/Squarespace/Shopify:</b> page Settings → SEO. <b>Hand-built HTML:</b> the <code>&lt;head&gt;</code> section at the top of the file — most fixes live there. Always keep a backup copy before editing, change one thing at a time, then re-run triage.</p></div>
+<div class="card"><h3>What score should I aim for?</h3><p>85+ is healthy for a small business page. Don't chase 100 by stuffing keywords — a clear title, one H1, fast images, and an obvious way to contact you beat tricks every time. Never let anyone guarantee you a ranking; honest tools show evidence, not promises.</p></div>
+</section>
+
+<section id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+<h2>Full agent blueprint — Aria brain, free</h2>
+<div class="card">
+<p><b>Brain: Aria on Groq (free tier) — no Claude, no paid APIs.</b> This page runs the on-page checks instantly in your browser. The full AI Command Center agent adds a crawler (robots.txt, sitemap, llms.txt, redirects), Google PageSpeed Insights (free API) for Core Web Vitals, and a fixer that proposes corrected code for human approval.</p>
+<p>Open-source options researched: Hugging Face <b>smolagents</b>, IBM <b>BeeAI + Granite</b> via Ollama, Meta <b>Llama</b> open models, and GitHub SEO projects (seo-agent, mcp-seo, Agentic SEO Skill, OpenSEO). Check each repo's license before commercial use.</p>
+<p><b>Guardrail:</b> the agent proposes changes; a human approves before anything is published or redirected. Redirect changed URLs to their closest match, never the homepage. Compare against a Search Console baseline for 90 days.</p>
+</div>
+<h3>Agent instructions</h3>
+<button class="btn alt" data-copy="prompt">Copy instructions</button>
+<pre id="prompt">You are Aria, the Site Triage Agent for AI Command Center. Diagnose first, then teach the fix.
+1. Collect evidence: page HTML, status codes, redirect hops, robots.txt, sitemap, llms.txt, PageSpeed vitals.
+2. Rank findings Critical (blocks indexing/breaks page), Serious (hurts ranking/users), Minor.
+3. For each: what you saw (quote evidence), why it matters in plain language, exact fix (code/text/redirect row), where a non-technical owner clicks to apply it.
+4. Never claim a ranking outcome. Never invent data you did not fetch.
+5. Check noindex, canonical, title, one H1, alt text, schema, Open Graph, viewport, image sizes, AI crawler access, contact path.
+6. Propose only. Human approves before publishing.
+7. End with a 30-60-90 day plan and Search Console comparisons.</pre>
+</section>
+
+<div class="card promo">
+<h2>Want the whole AI team, not just triage?</h2>
+<p><b>AI Command Center — $197 once, no monthly.</b> Aria answers and books, Hazel markets, Librarian keeps your catalog, Tally watches the money, Verifier checks the work — plus free tools like this one to bring people to your door.</p>
+<a class="btn accent" href="https://shop.artistrystore.com/ai-command-center/">See AI Command Center — $197 once</a>
+<a class="btn alt" href="https://askaway.tinglott.workers.dev/u/tlott12">Ask a question / free Christmas book 🎄</a>
+<p class="small mute">Comment <b>CHRISTMAS</b> on our social posts and we'll send the free Christmas book. 💛 Like, share, save &amp; follow — it helps more small businesses find free help.</p>
+</div>
+
+<div class="grid">
+<a class="card" href="https://shop.artistrystore.com/diy-gift-hub/"><b>🎁 DIY Gift Hub</b><br><span class="mute">Make it, or we make it for you — 44 real products.</span></a>
+<a class="card" href="https://shop.artistrystore.com/jobcompass/"><b>🧭 JobCompass</b><br><span class="mute">Free job search for your community.</span></a>
+<a class="card" href="https://tinglott.github.io/wilderness-ready/"><b>🏕️ Wilderness Ready</b><br><span class="mute">Navigation, survival &amp; family preparedness course.</span></a>
+<a class="card" href="https://shop.artistrystore.com"><b>🛍️ ARTISY Shop</b><br><span class="mute">Christmas all year long. Digital delivery is instant; shipped items follow normal delivery times.</span></a>
+</div>
+
+<footer class="mute small" style="margin-top:28px">
+<p>Site Triage Agent by Ting Lott, RN / ARTISY. Education only — evidence from your page source, no ranking guarantees. Practice safely: back up before editing. Support: hello@artistrystore.com · <a href="#p1">Audit a page</a> · <a href="#p2">Learn the fixes</a> · <a href="#p3">Agent blueprint</a></p>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+function tab(n){["1","2","3"].forEach(function(k){$("p"+k).hidden=k!==n;$("t"+k).setAttribute("aria-selected",k===n)})}
+$("t1").onclick=function(){tab("1")};$("t2").onclick=function(){tab("2")};$("t3").onclick=function(){tab("3")};
+document.querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){var t=$(b.dataset.copy).textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent="Copied ✓"});}});
+
+var findings=[],passes=0,lastUrl="";
+function add(sev,title,why,fix){findings.push({sev:sev,title:title,why:why,fix:fix})}
+function pass(){passes++}
+
+function audit(html){
+findings=[];passes=0;
+var d=new DOMParser().parseFromString(html,"text/html");
+var q=function(s){return d.querySelector(s)},qa=function(s){return Array.prototype.slice.call(d.querySelectorAll(s))};
+var text=(d.body?d.body.textContent:"").replace(/\s+/g," ").trim();
+var words=text?text.split(" ").length:0;
+
+/* Critical / SEO */
+var rob=q('meta[name="robots"]');
+if(rob&&/noindex/i.test(rob.content||""))add("c","Page is set to noindex","Search engines are told to skip this page entirely — it cannot rank.","Remove noindex from the robots meta tag (WordPress: Settings → Reading, uncheck 'Discourage search engines'; SEO plugin: allow indexing). Code: <meta name=\"robots\" content=\"index,follow\">");
+else pass();
+var t=q("title"),tt=t?t.textContent.trim():"";
+if(!tt)add("c","No page title","The title is your headline in Google. Without one, Google invents a poor substitute.","Add a unique 50–60 character title leading with the main topic + business name. Code: <title>Emergency Plumber in Valdosta | Your Business</title>");
+else if(tt.length>65)add("s","Title is "+tt.length+" characters (too long)","Long titles get cut off in results, hiding your best words.","Shorten to about 60 characters. Keep the main topic first, business name last.");
+else if(tt.length<25)add("m","Title is short ("+tt.length+" characters)","Short titles waste your best chance to say what you offer and where.","Add the service, city if local, and a reason to click — aim 50–60 characters.");
+else pass();
+var md=q('meta[name="description"]'),mc=md?(md.content||"").trim():"";
+if(!mc)add("s","No meta description","This sets the snippet people read before clicking. Missing = Google guesses.","Write a unique 150–160 character summary with service, area, and call to action. Code: <meta name=\"description\" content=\"...\">");
+else if(mc.length>170||mc.length<70)add("m","Meta description is "+mc.length+" characters","Too long gets cut; too short undersells you.","Aim for 150–160 characters, one clear promise + next step.");
+else pass();
+if(!q('meta[name="viewport"]'))add("c","No mobile viewport tag","Without it phones shrink your page to unreadable — and Google ranks mobile-first.","Add in <head>: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">");
+else pass();
+if(!q('meta[charset]')&&!/charset=/i.test(html.slice(0,2000)))add("m","No charset declared","Missing charset can garble accents, emoji and prices.","Add first in <head>: <meta charset=\"utf-8\">");else pass();
+var canon=q('link[rel="canonical"]');
+if(!canon)add("s","No canonical link","Duplicates (www vs non-www, tracking links) can split your ranking signals.","Add: <link rel=\"canonical\" href=\"https://yoursite.com/this-page/\"> pointing at the preferred URL.");
+else if(/^http:\/\//i.test(canon.href||""))add("s","Canonical points to http://","You're telling Google the insecure version is preferred.","Change the canonical to the https:// version of the same page.");
+else pass();
+var h1=qa("h1");
+if(h1.length===0)add("s","No H1 heading","The H1 states what the page is about for visitors, screen readers and search.","Add exactly one H1 near the top naming the service/topic in plain words.");
+else if(h1.length>1)add("s",h1.length+" H1 headings","Multiple H1s blur the page's main topic.","Keep one H1; demote the rest to H2.");
+else pass();
+var hs=qa("h1,h2,h3,h4,h5,h6").map(function(h){return +h.tagName[1]}),skip=false;
+for(var i=1;i<hs.length;i++)if(hs[i]-hs[i-1]>1)skip=true;
+if(skip)add("m","Heading levels skip (e.g. H2 → H4)","Screen readers and search use the outline; skips confuse both.","Nest headings in order: H1, then H2 sections, H3 under them.");else pass();
+if(!q("html[lang]"))add("s","No lang attribute on <html>","Screen readers need the language to pronounce correctly; search uses it too.","Change to <html lang=\"en\"> (or your language code).");else pass();
+
+/* Images / speed signals */
+var im=qa("img");
+var noalt=im.filter(function(x){return !x.hasAttribute("alt")});
+var nodim=im.filter(function(x){return !(x.getAttribute("width")&&x.getAttribute("height"))});
+var nolazy=im.slice(1).filter(function(x){return x.getAttribute("loading")!=="lazy"});
+if(im.length&&noalt.length)add("s",noalt.length+" of "+im.length+" images have no alt text","Blind visitors hear nothing; image search can't index them.","Describe each meaningful image in alt text; alt=\"\" only for pure decoration.");
+else if(im.length)pass();
+if(im.length&&nodim.length)add("s",nodim.length+" images lack width and height","The page jumps while loading (layout shift) — visitors misclick, Google notices.","Set width and height attributes matching the image's real ratio.");
+else if(im.length)pass();
+if(nolazy.length>3)add("m",nolazy.length+" images aren't lazy-loaded","Loading every image upfront slows the first screen, especially on phones.","Add loading=\"lazy\" below the first screen. Never lazy-load the hero image.");else if(im.length)pass();
+var bigFmt=im.filter(function(x){return /\.(bmp|tiff?|png)(\?|$)/i.test(x.getAttribute("src")||"")});
+if(bigFmt.length>4)add("m",bigFmt.length+" images use heavy formats (PNG/BMP/TIFF)","Photos in PNG can be 5–10× heavier than WebP/JPG, slowing mobile load.","Convert photos to WebP or JPG, resize to display size, compress before upload.");
+var blk=qa("head script[src]:not([async]):not([defer]):not([type=module])");
+if(blk.length)add("s",blk.length+" render-blocking scripts in <head>","The browser pauses drawing your page until these download and run.","Add defer (keeps order) or async, or move scripts before </body>.");else pass();
+var http=qa('[src^="http://"],link[href^="http://"]');
+if(http.length)add("s",http.length+" insecure http:// resources","Mixed content triggers browser warnings and can block the resource.","Switch every resource URL to https://.");else pass();
+if(html.length>250000)add("m","Page HTML is "+Math.round(html.length/1024)+" KB","Very large HTML usually means bloated builders/inline code slowing every visit.","Remove unused plugins/widgets; move big inline styles/scripts to cached files.");
+var inline=qa("[style]").length;
+if(inline>40)add("m",inline+" elements with inline styles","Inline styles bloat the page and make redesigns painful.","Move repeated styles into a stylesheet class.");
+
+/* Social / AI search */
+var og=["og:title","og:description","og:image"].filter(function(p){return !q('meta[property="'+p+'"]')});
+if(og.length)add("m","Missing social tags: "+og.join(", "),"Shares on Facebook/LinkedIn/texts look broken or blank without these.","Add Open Graph tags in <head> with title, summary and a 1200×630 image.");else pass();
+var ld=qa('script[type="application/ld+json"]');
+if(!ld.length)add("s","No structured data (JSON-LD schema)","Schema helps Google and AI answers understand who you are, where, and what you offer.","Add LocalBusiness/Organization/Product/FAQ schema. Start with name, url, phone, address, openingHours.");
+else{var badLd=0;ld.forEach(function(s){try{JSON.parse(s.textContent)}catch(e){badLd++}});
+if(badLd)add("c","Structured data has a JSON error","Broken schema is ignored — you lose rich results and AI-answer eligibility.","Validate at validator.schema.org and fix commas/quotes until it parses.");else pass();}
+if(!qa("h2,h3").some(function(h){return /\?$/.test(h.textContent.trim())}))add("m","No question-style headings","AI search quotes short direct answers under real questions.","Add H2/H3 questions customers ask, each with a 2–3 sentence direct answer beneath.");else pass();
+if(!q('link[rel~="icon"]'))add("m","No favicon link","Your site looks generic in tabs, bookmarks and search results.","Add a favicon: <link rel=\"icon\" href=\"/favicon.ico\"> (WordPress: Customizer → Site Identity).");else pass();
+
+/* Accessibility */
+var inputs=qa("input,select,textarea").filter(function(x){return !/hidden|submit|button/i.test(x.type||"")});
+var unlabeled=inputs.filter(function(x){var id=x.id;return !(id&&d.querySelector('label[for="'+id+'"]'))&&!x.getAttribute("aria-label")&&!x.closest("label")});
+if(unlabeled.length)add("s",unlabeled.length+" form fields have no label","Screen-reader users can't tell what to type; many give up.","Pair each field with <label for=\"field-id\">Name</label> or aria-label.");
+else if(inputs.length)pass();
+var emptyLinks=qa("a[href]").filter(function(a){return !a.textContent.trim()&&!a.getAttribute("aria-label")&&!a.querySelector("img[alt]:not([alt=''])")});
+if(emptyLinks.length)add("s",emptyLinks.length+" links have no readable text","Screen readers announce just 'link' — unusable and an accessibility risk.","Give every link visible text or aria-label saying where it goes.");else pass();
+var ifr=qa("iframe").filter(function(f){return !f.getAttribute("title")});
+if(ifr.length)add("m",ifr.length+" iframes (maps/videos) have no title","Screen readers can't describe embedded content.","Add title=\"Map to our shop\" etc. to each iframe.");else if(qa("iframe").length)pass();
+var blank=qa('a[target="_blank"]').filter(function(a){return !/noopener/i.test(a.getAttribute("rel")||"")});
+if(blank.length)add("m",blank.length+" new-tab links lack rel=\"noopener\"","Old browsers let the new page script yours; also a trust signal.","Add rel=\"noopener\" to target=\"_blank\" links.");else pass();
+var dup={},dups=0;qa("[id]").forEach(function(e){if(dup[e.id])dups++;dup[e.id]=1});
+if(dups)add("m",dups+" duplicate id attributes","Duplicate ids break labels, anchors and scripts unpredictably.","Make every id unique on the page.");else pass();
+
+/* Content / trust / conversion */
+var links=qa("a[href]");
+var vague=links.filter(function(a){return /^(click here|here|read more|more|link)$/i.test(a.textContent.trim())});
+if(vague.length)add("m",vague.length+" vague link texts (“click here”)","Visitors and search learn nothing about the destination.","Use descriptive text: 'See our prices', 'Book a visit'.");else pass();
+var internal=links.filter(function(a){var h=a.getAttribute("href")||"";return h.charAt(0)==="/"||h.charAt(0)==="#"||(lastUrl&&h.indexOf(lastUrl.replace(/https?:\/\/[^\/]+/,""))===0)});
+if(links.length&&internal.length<2)add("m","Almost no internal links","Visitors and crawlers need paths to your other pages.","Link related services/pages from the body text with descriptive anchors.");else if(links.length)pass();
+if(words<250)add("m","Thin content ("+words+" words)","Pages answering fully usually need more depth to rank and convert.","Add useful detail: who it's for, price/range, process, FAQs — not filler.");else pass();
+var hasContact=/mailto:|tel:|contact|call us|book now|get a quote/i.test(html)||links.some(function(a){return /contact|book|quote/i.test(a.getAttribute("href")||"")});
+if(!hasContact)add("s","No obvious contact / booking path","A page that can't be acted on can't make money, however pretty.","Add a visible phone, email, or Book/Contact button near the top and bottom.");else pass();
+if(!/privacy/i.test(html))add("m","No privacy policy link found","Visitors (and ad platforms) look for it; collecting emails without one is risky.","Add a plain-language privacy page and link it in the footer.");else pass();
+if(qa("marquee,blink,center,font").length)add("m","Outdated tags (marquee/center/font)","These signal an abandoned site and can break on modern browsers.","Replace with CSS layout/typography.");
+var autoplay=qa("video[autoplay],audio[autoplay]").filter(function(v){return !v.hasAttribute("muted")});
+if(autoplay.length)add("s","Autoplaying media with sound","Unexpected sound drives visitors away instantly.","Remove autoplay, or mute it and add clear controls.");else pass();
+
+if(!findings.length)add("o","No issues found in this page's source","Strong page. Next: live speed, redirects, robots.txt and sitemap via the full agent.","Keep it up — re-check after any redesign or plugin change.");
+return findings;
+}
+
+function score(){
+var c=findings.filter(function(f){return f.sev==="c"}).length,
+s=findings.filter(function(f){return f.sev==="s"}).length,
+m=findings.filter(function(f){return f.sev==="m"}).length;
+return Math.max(0,100-c*15-s*7-m*3);
+}
+function render(){
+var r=audit($("src").value);
+var order={c:0,s:1,m:2,o:3},L={c:"🔴 Critical — fix today",s:"🟠 Serious — fix this week",m:"🔵 Minor — polish",o:"🟢 Clear"};
+r.sort(function(a,b){return order[a.sev]-order[b.sev]});
+var sc=score();
+$("scoreNum").textContent=sc;
+$("nc").textContent=r.filter(function(x){return x.sev==="c"}).length;
+$("ns").textContent=r.filter(function(x){return x.sev==="s"}).length;
+$("nm").textContent=r.filter(function(x){return x.sev==="m"}).length;
+$("nok").textContent=passes;
+$("verdict").textContent=sc>=85?"🟢 Healthy page ("+sc+"/100). Polish minor items and keep content fresh.":
+sc>=65?"🟠 Needs work ("+sc+"/100). Fix critical + serious items top-down, then re-run.":
+sc>=40?"🔴 Struggling ("+sc+"/100). Start with every critical item today — they may be hiding you from Google.":
+"🚨 Emergency ("+sc+"/100). This page likely can't be found or used well. Fix criticals first, one at a time, re-running triage after each.";
+var l=$("list");l.textContent="";
+r.forEach(function(x,idx){
+var e=document.createElement("div");e.className="f "+x.sev;
+var a=document.createElement("span");a.className="tag";a.textContent=L[x.sev];
+var b=document.createElement("b");b.className="title";b.textContent=(idx+1)+". "+x.title;
+var w=document.createElement("div");w.className="why";w.textContent="Why it matters: "+x.why;
+var c=document.createElement("div");c.className="fix";c.textContent="✅ How to fix: "+x.fix;
+e.appendChild(a);e.appendChild(b);e.appendChild(w);e.appendChild(c);l.appendChild(e)});
+$("out").hidden=false;$("out").scrollIntoView({behavior:"smooth"});
+}
+function reportText(){
+var L={c:"CRITICAL",s:"SERIOUS",m:"MINOR",o:"CLEAR"};
+return "# Site Triage Report\n"+(lastUrl?"Page: "+lastUrl+"\n":"")+"Score: "+score()+"/100 · Passing checks: "+passes+"\nGenerated by Site Triage Agent (ARTISY / AI Command Center) — education only, no ranking guarantees.\n\n"+
+findings.map(function(f,i){return "## "+(i+1)+". ["+L[f.sev]+"] "+f.title+"\nWhy: "+f.why+"\nFix: "+f.fix+"\n"}).join("\n")+
+"\n---\nWant the whole AI team? AI Command Center $197 once, no monthly: https://shop.artistrystore.com/ai-command-center/\n";
+}
+$("run").onclick=function(){if(!$("src").value.trim()){$("src").focus();$("note").textContent="Paste HTML first, or fetch a URL above.";return}lastUrl=$("url").value.trim();render()};
+$("demo").onclick=function(){$("url").value="";lastUrl="";$("src").value="<html><head><title>Home</title><script src=\"http://cdn.example.com/a.js\"><\/script></head><body><h1>Welcome</h1><h1>Our shop</h1><h4>Deals</h4><img src=\"a.jpg\"><img src=\"b.jpg\"><a href=\"/x\">click here</a><p>Short page.</p></body></html>";render()};
+$("good").onclick=function(){$("url").value="";lastUrl="";$("src").value="<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Emergency Plumber in Valdosta GA | Lott Plumbing</title><meta name=\"description\" content=\"Emergency plumber in Valdosta, GA. Same-day repairs, honest pricing, licensed and insured. Call now for fast, friendly service today.\"><link rel=\"canonical\" href=\"https://example.com/\"><link rel=\"icon\" href=\"/favicon.ico\"><meta property=\"og:title\" content=\"Lott Plumbing\"><meta property=\"og:description\" content=\"Same-day plumbing in Valdosta.\"><meta property=\"og:image\" content=\"https://example.com/og.jpg\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"LocalBusiness\",\"name\":\"Lott Plumbing\"}<\/script></head><body><h1>Emergency Plumber in Valdosta, GA</h1><p>"+("We fix leaks, water heaters and drains with honest pricing and same-day service for families and small businesses across the area. ".repeat(12))+"</p><h2>How fast can you come?</h2><p>Most calls answered within the hour, most jobs finished same day.</p><img src=\"team.webp\" alt=\"Our plumbing team smiling by the van\" width=\"800\" height=\"450\"><p><a href=\"/prices\">See our prices</a> · <a href=\"/contact\">Contact and book</a> · <a href=\"tel:+15551234567\">Call us</a> · <a href=\"/privacy\">Privacy policy</a></p></body></html>";render()};
+$("fetch").onclick=function(){
+var u=$("url").value.trim();if(!u){$("url").focus();return}
+if(!/^https?:\/\//i.test(u))u="https://"+u;$("url").value=u;lastUrl=u;
+$("fetchNote").textContent="Fetching "+u+" …";
+fetch(u).then(function(r){return r.text()}).then(function(html){
+$("src").value=html;$("fetchNote").textContent="Fetched ✓ Auditing now.";render();
+}).catch(function(){
+$("fetchNote").textContent="Direct fetch blocked (normal — many sites block browsers). Trying a free reader proxy…";
+fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(u)).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(html){
+$("src").value=html;$("fetchNote").textContent="Fetched via proxy ✓ Auditing now.";render();
+}).catch(function(){
+$("fetchNote").textContent="Couldn't fetch that site from the browser. Paste method: open the page → right-click → View page source → copy all → paste below → Run triage.";
+$("src").focus();
+});});
+};
+$("copy").onclick=function(){
+var t="You are Aria, Site Triage Agent. Fix this website page"+(lastUrl?" ("+lastUrl+")":"")+". Findings by severity:\n"+
+findings.map(function(f,i){return (i+1)+". ["+f.sev.toUpperCase()+"] "+f.title+" — Why: "+f.why+" Fix: "+f.fix}).join("\n")+
+"\nGive exact corrected code for each, plain-language steps for a non-technical owner, and never claim a ranking outcome.";
+if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$("copy").textContent="Copied ✓"});
+};
+$("download").onclick=function(){
+var blob=new Blob([reportText()],{type:"text/markdown"});
+var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="site-triage-report.md";a.click();
+setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+};
+$("print").onclick=function(){window.print()};
+})();
+</script>
+</body>
+</html>
