@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARTISY Content Inventory & Value Estimator — for Health & Wellness Practitioners</title>
+<style>
+:root{--bg:#0f2b2e;--card:#ffffff;--ink:#17323a;--mut:#5a6d72;--acc:#c9a227;--teal:#14707a;--soft:#eef6f5;--warn:#fff4e0}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(160deg,var(--bg),#17565e);color:var(--ink);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+.hero{color:#fff;text-align:center;padding:18px 0 8px}.hero h1{font-size:2rem;margin:.2em 0}.hero p{opacity:.92;max-width:640px;margin:.4em auto;line-height:1.5}
+.badge{display:inline-block;background:var(--acc);color:#222;padding:4px 14px;border-radius:20px;font-size:.85rem;font-weight:bold;letter-spacing:.04em}
+.card{background:var(--card);border-radius:16px;padding:26px;margin-top:20px;box-shadow:0 10px 34px rgba(0,0,0,.28)}
+.step{display:none}.step.on{display:block}
+.kicker{color:var(--teal);font-weight:bold;letter-spacing:.08em;font-size:.8rem;text-transform:uppercase}
+h2{margin:.25em 0 .5em;font-size:1.45rem}.sub{color:var(--mut);line-height:1.55}
+label{display:block;margin:16px 0 6px;font-weight:bold}
+input[type=text],input[type=url],input[type=number],select{width:100%;padding:12px;border:1.5px solid #c8d6d8;border-radius:10px;font-size:1rem;font-family:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:13px;margin:9px 0;cursor:pointer}
+.check input{margin-top:3px;transform:scale(1.25)}.check b{display:block}.check span{color:var(--mut);font-size:.92rem}
+.privacy{background:var(--warn);border:1.5px solid #ecd29a;border-radius:12px;padding:14px 16px;line-height:1.55;margin-top:18px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+button{font-family:inherit;font-size:1rem;border:0;border-radius:12px;padding:13px 26px;cursor:pointer;font-weight:bold}
+.next{background:var(--teal);color:#fff}.back{background:#e6eeee;color:var(--ink)}.gold{background:var(--acc);color:#222}
+.progress{height:8px;background:rgba(255,255,255,.25);border-radius:6px;margin:16px 0 4px;overflow:hidden}
+.bar{height:100%;background:var(--acc);width:25%;transition:width .35s}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin:18px 0}
+.tile{background:var(--soft);border-radius:14px;padding:17px;text-align:center}.tile .n{font-size:1.9rem;font-weight:bold;color:var(--teal)}.tile .l{color:var(--mut);font-size:.9rem;margin-top:3px}
+ul.opps{line-height:1.75} .cta{background:var(--bg);color:#fff;border-radius:14px;padding:20px;margin-top:20px;line-height:1.6}
+.cta a{color:#f3d67b}small{color:var(--mut);line-height:1.5;display:block;margin-top:14px}
+@media print{.nav,.progress{display:none}body{background:#fff}.hero{color:var(--ink)}}
+</style></head><body><div class="wrap">
+<div class="hero"><span class="badge">FREE · 5 MINUTES · COUNTS ONLY</span>
+<h1>Your Content Inventory &amp; Value Estimator</h1>
+<p>Health &amp; wellness practitioners: you have years of teaching already made. Count it, see how clone-ready it is, and find what it can become — without uploading a single record.</p>
+<div class="progress"><div class="bar" id="bar"></div></div><div id="stepLabel" style="font-size:.9rem;opacity:.9">Step 1 of 4</div></div>
+
+<div class="card">
+<!-- STEP 1 -->
+<section class="step on" id="s1"><div class="kicker">Step 1 · A simple beginning</div>
+<h2>Start with your practice.</h2><p class="sub">Just the basics. Nothing here leaves your device — this tool works fully offline.</p>
+<label for="practice">Practice / business name *</label><input type="text" id="practice" placeholder="e.g. Gentle Steps Wellness">
+<label for="website">Practice website (optional)</label><input type="url" id="website" placeholder="https://">
+<div class="grid"><div><label for="type">You are a…</label><select id="type">
+<option>Health coach</option><option>Wellness practitioner</option><option>Nurse educator</option><option>Teacher-coach</option><option>Other practitioner</option></select></div>
+<div><label for="years">Years creating content</label><input type="number" id="years" min="0" max="60" value="3"></div></div>
+<div class="privacy"><strong>Privacy promise:</strong> counts only. Never enter client names, health details, or records here or anywhere in this process. No PHI, ever.</div>
+<div class="nav"><span></span><button class="next" onclick="go(2)">Continue →</button></div></section>
+
+<!-- STEP 2 -->
+<section class="step" id="s2"><div class="kicker">Step 2 · Choose your content</div>
+<h2>What have you already made?</h2><p class="sub">Tick everything you have, even if it's sitting in a folder.</p>
+<div id="types"></div>
+<div class="nav"><button class="back" onclick="go(1)">← Back</button><button class="next" onclick="go(3)">Continue →</button></div></section>
+
+<!-- STEP 3 -->
+<section class="step" id="s3"><div class="kicker">Step 3 · Size it</div>
+<h2>How much is there?</h2><p class="sub">Rough counts are fine. Estimates, not audits.</p>
+<div class="grid" id="counts"></div>
+<div class="grid"><div><label for="audience">Audience size (email + followers)</label><input type="number" id="audience" min="0" value="250"></div>
+<div><label for="hours">Hours/week you spend on content now</label><input type="number" id="hours" min="0" max="60" value="5"></div></div>
+<label for="clients">Clients you support each month</label><input type="number" id="clients" min="0" value="10">
+<div class="nav"><button class="back" onclick="go(2)">← Back</button><button class="next" onclick="report()">See my inventory →</button></div></section>
+
+<!-- STEP 4 -->
+<section class="step" id="s4"><div class="kicker">Step 4 · Your report</div>
+<h2 id="reportTitle">Your content inventory</h2><p class="sub" id="reportSub"></p>
+<div class="score">
+<div class="tile"><div class="n" id="assets">0</div><div class="l">Content assets counted</div></div>
+<div class="tile"><div class="n" id="ready">0%</div><div class="l">Clone-readiness</div></div>
+<div class="tile"><div class="n" id="saved">0</div><div class="l">Est. hours saved / month*</div></div>
+<div class="tile"><div class="n" id="pieces">0</div><div class="l">Repurpose pieces possible</div></div>
+</div>
+<h3>Your best repurpose opportunities</h3><ul class="opps" id="opps"></ul>
+<h3>Sacred Cycles Renewal fit</h3><p class="sub" id="sacred"></p>
+<div class="cta"><strong>Want this done for you?</strong><br>
+The ARTISY Clone Agency pilot turns your existing content into a faceless AI employee in your voice and style — you approve every draft. Plus Sacred Cycles Renewal as a calm resource for your clients between sessions.<br>
+<a href="https://askaway.tinglott.workers.dev/u/tlott12">Comment CLONE / start free → askaway.tinglott.workers.dev/u/tlott12</a> · Like • Share • Save • Follow</div>
+<small>*Estimate only, based on your counts and typical repurposing time. Not a promise of income, clients, savings, or health outcomes. Education and encouragement only — not medical advice, diagnosis, or treatment. AI-assisted content is disclosed; you stay responsible for everything published in your name.</small>
+<div class="nav"><button class="back" onclick="go(3)">← Adjust</button><button class="gold" onclick="window.print()">Print / save report</button></div></section>
+</div></div>
+
+<script>
+var TYPES=[
+["courses","Courses & lessons","Modules, workshops, trainings",12],
+["videos","Videos","YouTube, reels, lives, recordings",6],
+["posts","Posts & articles","Blog, social posts, newsletters text",2],
+["emails","Emails","Welcome series, broadcasts, sequences",3],
+["handouts","Client handouts (counts only)","Worksheets & guides — numbers only, never the records",4],
+["books","Books & ebooks","Chapters count too",20],
+["podcasts","Podcast episodes","Audio teaching & interviews",8],
+["talks","Talks & slides","Presentations, summits, classes",6]];
+var chosen={};
+document.getElementById('types').innerHTML=TYPES.map(function(t){
+ return '<label class="check"><input type="checkbox" id="chk-'+t[0]+'" onchange="toggle(\''+t[0]+'\')"><span><b>'+t[1]+'</b><span>'+t[2]+'</span></span></label>'}).join('');
+function toggle(id){chosen[id]=document.getElementById('chk-'+id).checked;renderCounts()}
+function renderCounts(){
+ document.getElementById('counts').innerHTML=TYPES.filter(function(t){return chosen[t[0]]}).map(function(t){
+  return '<div><label for="n-'+t[0]+'">How many: '+t[1]+'</label><input type="number" id="n-'+t[0]+'" min="0" value="10"></div>'}).join('')
+  ||'<p class="sub">Go back and tick at least one content type.</p>';}
+function go(n){for(var i=1;i<=4;i++)document.getElementById('s'+i).classList.toggle('on',i===n);
+ document.getElementById('bar').style.width=(n*25)+'%';
+ document.getElementById('stepLabel').textContent='Step '+n+' of 4';window.scrollTo(0,0)}
+function num(id){var e=document.getElementById(id);return e?Math.max(0,+e.value||0):0}
+function calculate(d){
+ var assets=0,weighted=0,kinds=0;
+ TYPES.forEach(function(t){var c=d.counts[t[0]]||0;if(c>0){kinds++;assets+=c;weighted+=c*t[3]}});
+ var readiness=Math.min(98,Math.round(
+   Math.min(40,kinds*6)+Math.min(30,assets/4)+Math.min(15,d.years*2)+Math.min(15,Math.log10(d.audience+1)*5)));
+ var saved=Math.round(Math.min(d.hours*4.33*0.6, weighted/28));
+ var pieces=Math.round(assets*2.6);
+ return {assets:assets,kinds:kinds,readiness:readiness,saved:saved,pieces:pieces};}
+function report(){
+ var counts={};TYPES.forEach(function(t){counts[t[0]]=chosen[t[0]]?num('n-'+t[0]):0});
+ var d={counts:counts,years:num('years'),audience:num('audience'),hours:num('hours'),clients:num('clients')};
+ var r=calculate(d),name=document.getElementById('practice').value.trim()||'Your practice';
+ document.getElementById('reportTitle').textContent=name+' — content inventory';
+ document.getElementById('reportSub').textContent='You already own '+r.assets+' teaching assets across '+r.kinds+' formats. That is the raw material for a faceless AI employee cloned from your own approved knowledge and style.';
+ document.getElementById('assets').textContent=r.assets;
+ document.getElementById('ready').textContent=r.readiness+'%';
+ document.getElementById('saved').textContent=r.saved;
+ document.getElementById('pieces').textContent=r.pieces;
+ var opps=[];
+ if(counts.videos)opps.push('Turn '+counts.videos+' videos into captioned reels, quote posts, and email lessons.');
+ if(counts.courses)opps.push('Repackage course lessons into a free lead-magnet ebook + welcome email series.');
+ if(counts.posts)opps.push('Clone your writing style from '+counts.posts+' posts so drafts sound like you, not a robot.');
+ if(counts.podcasts)opps.push('Transcribe episodes into articles, handouts, and short teaching clips.');
+ if(counts.books)opps.push('Chapter-by-chapter: 1 book can become 12+ videos, posts, and a mini-course.');
+ if(counts.handouts)opps.push('Bundle handouts (de-identified templates only) into a client welcome packet.');
+ if(counts.emails)opps.push('Your best emails become a nurture sequence that works while you rest.');
+ if(counts.talks)opps.push('Slides + talk notes become faceless narrated lessons.');
+ if(!opps.length)opps.push('Start with 10 short teachings — your clone grows from there.');
+ document.getElementById('opps').innerHTML=opps.map(function(o){return '<li>'+o+'</li>'}).join('');
+ document.getElementById('sacred').textContent=d.clients>=5
+  ?'Strong fit: with ~'+d.clients+' clients a month, Sacred Cycles Renewal gives them calm, structured encouragement between sessions — education only, never a substitute for your care or therapy.'
+  :'Good fit to grow into: offer Sacred Cycles Renewal as a free client resource now, and bundle seats as your client base grows.';
+ go(4);}
+if(typeof module!=='undefined')module.exports={calculate:calculate,TYPES:TYPES};
+</script></body></html>
