@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>YouTube Video Improvement Studio — ARTISY</title>
+<style>body{font-family:system-ui;background:#0f172a;color:#e2e8f0;margin:0;padding:20px}main{max-width:1000px;margin:auto}h1{color:#facc15}.card{background:#1e293b;border-radius:16px;padding:18px;margin:14px 0}input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;box-sizing:border-box}button{background:#facc15;border:0;padding:13px 20px;border-radius:12px;font-weight:800;cursor:pointer}.score{font-size:54px;color:#facc15}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}label{display:block;margin:8px 0}small{color:#94a3b8}</style></head><body><main>
+<h1>🎬 YouTube Video Improvement Studio</h1><p>ReelForge hook + Visibility SEO + ReelMotion scenes. Aria/Groq brain prompt included. Offline, $0, no publish.</p>
+<div class=card><label>Channel<select id=ch><option>@tlott12music — songs</option><option>@IrreplaceableHumanWithAI — teaching</option></select></label>
+<label>Title<input id=title value="Silent Night | Aria | Christmas Etsy Collection"></label>
+<label>First 30 seconds / hook<textarea id=hook rows=3>Silent Night, holy night, all is calm, all is bright</textarea></label>
+<label>Description<textarea id=desc rows=5>Comment CHRISTMAS free book https://askaway.tinglott.workers.dev/u/tlott12
+If you love what Aria is wearing please go shop at our Etsy store https://www.etsy.com/shop/ArtistrydGifts
+Like Share Save Follow</textarea></label>
+<div class=grid>
+<label><input type=checkbox id=captions checked> Burned captions</label>
+<label><input type=checkbox id=female checked> Aria female voice only</label>
+<label><input type=checkbox id=shots checked> 25 shots / visual change 20–30s</label>
+<label><input type=checkbox id=thumb checked> Thumbnail ≤4 words, readable phone</label>
+<label><input type=checkbox id=etsy checked> Etsy outfit line</label>
+<label><input type=checkbox id=funnel checked> Free offer line 1 + pinned comment</label>
+<label><input type=checkbox id=blur checked> Whole picture blurred-fill, no black bars</label>
+<label><input type=checkbox id=ai checked> AI disclosure Yes, not made for kids</label>
+</div><br><button onclick=check()>Check Video</button> <button onclick=aria()>Copy Aria/Groq Improve Prompt</button></div>
+<div class=card><div class=score id=score>—</div><div id=out>Press Check Video.</div></div>
+<div class=card><h2>Retention plan</h2><p>0–30s hook promise • visual change every 20–30s • captions always • CTA at 70% • end card Like • Share • Save • Follow + exact action.</p>
+<h2>Thumbnail</h2><p>One face/outfit, ≤4 big words, no repeat title, check tiny phone size.</p>
+<h2>SEO</h2><p>Keyword first in title, description line 1 free offer, chapters, tags, pinned funnel comment.</p></div>
+</main><script>
+function check(){let s=0,f=[];let t=title.value,h=hook.value,d=desc.value;
+if(t.length>=20&&t.length<=70)s+=15;else f.push('Title 20–70 characters');
+if(h.length>=20)s+=15;else f.push('Stronger first-30s hook');
+if(/askaway|free/i.test(d.split('\n')[0]))s+=15;else f.push('Free offer description line 1');
+[['captions','Burned captions'],['female','Aria female voice'],['shots','25 shots/visual change'],['thumb','Thumbnail readable'],['etsy','Etsy line'],['funnel','Funnel pinned'],['blur','Blurred-fill no bars'],['ai','AI disclosure']].forEach(x=>{if(document.getElementById(x[0]).checked)s+=6.875;else f.push(x[1])});
+score.textContent=Math.round(s)+'/100';out.innerHTML=f.length?'<b>Fix:</b><ul>'+f.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'✅ Ready for Ting watch, then post.'}
+function aria(){let txt=`Aria, improve this YouTube video. Channel ${ch.value}. Title: ${title.value}. Hook: ${hook.value}. Description: ${desc.value}. Give 5 titles, thumbnail 4 words, hook rewrite, retention fixes, SEO tags, pinned comment. Keep captions, female Aria only, Etsy line, free funnel, no income promises.`;navigator.clipboard&&navigator.clipboard.writeText(txt);out.textContent=txt}
+check();
+</script></body></html>
