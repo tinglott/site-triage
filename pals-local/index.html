@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pals Local — ARTISY Aria Pals</title>
+<style>
+:root{--a:#0E0D0C;--b:#FAFAFA;--ink:#1a1517}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;font:15px/1.45 system-ui,sans-serif;background:var(--b);color:var(--ink);transition:background .3s}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1.5px solid var(--a);background:transparent;border-radius:999px;padding:5px 13px}
+button.on,button.pri{background:var(--a);color:var(--b)}
+button:disabled{opacity:.4}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+header{display:flex;gap:6px;padding:10px;align-items:center;overflow-x:auto;border-bottom:1.5px solid var(--a);flex:none}
+header>*{flex:none}
+#chips{display:flex;gap:6px}
+#hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 14px 4px;flex:none}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em}
+#ds{margin:2px 0 0;opacity:.7}
+#st{margin:4px 14px;font-size:13px;flex:none}
+#pb{display:block;height:4px;background:var(--a);width:0;border-radius:4px;margin-bottom:3px;transition:width .2s}
+#msgs,#cam{flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.m{max-width:88%;padding:8px 12px;border-radius:16px;word-wrap:break-word;overflow-wrap:anywhere}
+.m.user{align-self:flex-end;background:var(--a);color:var(--b);border-bottom-right-radius:4px}
+.m.assistant{align-self:flex-start;background:#fff9;border:1px solid #0002;border-bottom-left-radius:4px}
+.m small{display:block;opacity:.55;font-size:11px;margin-top:3px}
+.m.err{border-color:#b00020}
+pre{background:#0001;padding:8px;border-radius:8px;overflow-x:auto;white-space:pre-wrap}
+code{background:#0001;padding:0 4px;border-radius:4px}
+details{opacity:.75;margin-bottom:4px}
+.empty{margin:auto;text-align:center;opacity:.7;max-width:320px}
+.sug{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+form#cf{display:flex;gap:8px;padding:8px 14px;flex:none}
+#in{flex:1;resize:none;border:1.5px solid var(--a);border-radius:14px;padding:8px 12px;background:#fff9;max-height:120px}
+#tools{display:flex;gap:6px;padding:0 14px 10px;flex:none;flex-wrap:wrap}
+#tools button{font-size:12px;padding:2px 10px;opacity:.8}
+.vw{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3;flex:none;max-height:42dvh;margin:0 auto;width:100%;max-width:560px}
+video{width:100%;height:100%;object-fit:cover}
+#cap{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:linear-gradient(transparent,#000c);color:#fff;font-weight:600}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lg{border-left:3px solid var(--a);padding:2px 10px}
+.lg small{opacity:.55;margin-right:6px}
+#af{display:flex;gap:6px}
+#af input{flex:1;border:1.5px solid var(--a);border-radius:999px;padding:5px 12px;background:#fff9}
+dialog{border:2px solid var(--a);border-radius:18px;background:var(--b);color:var(--ink);width:min(520px,94vw);max-height:90dvh;padding:16px}
+dialog::backdrop{background:#0007}
+label{display:block;margin:8px 0 2px;font-weight:600;font-size:13px}
+dialog input[type=text],dialog input[type=number],dialog textarea{width:100%;border:1.5px solid #0004;border-radius:10px;padding:6px 10px;background:#fff9}
+dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+dialog .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--a);color:var(--b);padding:8px 16px;border-radius:999px;display:none;max-width:90vw;z-index:9}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div id="chips"></div><button id="add" title="New pal">+ New</button><button id="imp">Import</button><button id="exp">Export all</button><button id="set">Settings</button></header>
+<input type="file" id="file" accept=".json,application/json" multiple hidden>
+<section id="hd"><div><h1 id="nm"></h1><p id="ds"></p></div><button id="ed">Edit</button></section>
+<div id="st" hidden><i id="pb"></i><span id="pt"></span></div>
+
+<section id="cam" hidden>
+  <div class="vw"><video id="v" playsinline muted></video><div id="cap"></div></div>
+  <div class="ctl"><button id="cb">Start camera</button><button id="lv" disabled>Go live</button><button id="fl">Flip</button><label style="margin:0"><input type="checkbox" id="sp"> Speak</label></div>
+  <form id="af"><input id="fq" placeholder="Ask about what the camera sees"><button class="pri">Ask</button></form>
+  <div id="log"></div>
+</section>
+
+<div id="msgs" aria-live="polite"></div>
+<form id="cf"><textarea id="in" rows="1" placeholder="Message"></textarea><button class="pri" id="go">Send</button></form>
+<div id="tools"><button id="rt">Retry</button><button id="cl">Clear chat</button><button id="xc">Export chat</button><button id="xp">Export pal</button></div>
+
+<dialog id="de"><h2 style="margin:0">Edit pal</h2>
+  <label>Name</label><input type="text" id="e_n">
+  <label>Description</label><input type="text" id="e_d">
+  <label>System prompt</label><textarea id="e_s" rows="5"></textarea>
+  <div class="g2"><div><label>Accent color</label><input type="color" id="e_a"></div><div><label>Background tint</label><input type="color" id="e_b"></div></div>
+  <label><input type="checkbox" id="e_v"> Camera pal (live video description)</label>
+  <div class="g2"><div><label>Capture interval (ms)</label><input type="number" id="e_i" min="500" step="500"></div><div><label>Model override (HF repo id)</label><input type="text" id="e_m" placeholder="optional"></div></div>
+  <div class="row"><button class="pri" id="e_ok">Save</button><button id="e_ai">Write prompt with local AI</button><button id="e_rs">Reset prompt</button><button id="e_dup">Duplicate</button><button id="e_del">Delete</button><button id="e_x">Cancel</button></div>
+</dialog>
+
+<dialog id="ds2"><h2 style="margin:0">Settings</h2>
+  <p id="dev" style="opacity:.7;margin:4px 0"></p>
+  <label>Text model (Hugging Face ONNX repo)</label><input type="text" id="s_t" list="tm">
+  <datalist id="tm"><option value="HuggingFaceTB/SmolLM2-360M-Instruct"><option value="HuggingFaceTB/SmolLM2-1.7B-Instruct"><option value="onnx-community/Qwen2.5-0.5B-Instruct"><option value="onnx-community/Qwen3-0.6B-ONNX"><option value="onnx-community/gemma-3-270m-it-ONNX"></datalist>
+  <label>Vision model</label><input type="text" id="s_v" list="vm">
+  <datalist id="vm"><option value="HuggingFaceTB/SmolVLM-256M-Instruct"><option value="HuggingFaceTB/SmolVLM-500M-Instruct"></datalist>
+  <div class="g2"><div><label>Temperature</label><input type="number" id="s_te" step="0.1" min="0" max="2"></div><div><label>Max new tokens</label><input type="number" id="s_mx" min="16" max="4096"></div>
+  <div><label>Top-k</label><input type="number" id="s_k" min="0"></div><div><label>Top-p</label><input type="number" id="s_p" step="0.05" min="0" max="1"></div>
+  <div><label>Repetition penalty</label><input type="number" id="s_r" step="0.05" min="1" max="2"></div></div>
+  <div class="row"><button class="pri" id="s_ok">Save</button><button id="s_cc">Clear model cache</button><button id="s_x">Close</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script type="module">
+const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/[&<>]/g,c=({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Storage full: '+e.message)}};
+const uid=()=>Math.random().toString(36).slice(2,18),now=()=>new Date().toISOString();
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500)};
+const dl=(name,data)=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),999)};
+
+/* ---------- pals (PocketPal v2.0 compatible) ---------- */
+const mk=o=>({version:'2.0',id:uid(),thumbnail_url:null,originalSystemPrompt:o.systemPrompt,isSystemPromptChanged:false,useAIPrompt:false,generatingPrompt:'',capabilities:{},pact:{talents:[]},greeting:{text:'',suggestedPrompts:[]},parameters:{},parameterSchema:[],source:'local',palshub_id:null,categories:[],tags:[],rating:null,review_count:null,protection_level:null,price_cents:null,is_owned:null,created_at:now(),updated_at:now(),...o});
+const DEFAULTS=()=>[
+ mk({name:'Aria',description:'ARTISY receptionist & performer. Warm, concise, runs on your device after the one-time model download.',systemPrompt:'You are Aria, the female AI receptionist and performer for ARTISY / T. Lott Creative. You are an AI, disclose that if asked. Be warm, calm and concise. Help with messages, songs, books, Etsy shop questions and next steps. Never move money, never ask for passwords or health records, and send anything sensitive to Ting for approval. Free book: comment CHRISTMAS. Shop: etsy.com/shop/ArtistrydGifts. If someone is in crisis, encourage calling 988 (US) or local emergency help.',color:['#7C2D4E','#FBEFF3'],greeting:{text:'Hi, I am Aria from ARTISY. I run on your device — no account, no key. How can I help?',suggestedPrompts:['Tell me about the free Christmas book','Help me write a kind reply to a customer','What should I post today?']}}),
+ mk({name:'Hazel',description:'ARTISY marketing pal — hooks, captions, honest ads. No income promises.',systemPrompt:'You are Hazel, ARTISY marketing assistant. Write short honest hooks and captions. Every post: Like, Share, Save, Follow plus one clear action. No income promises, no fake reviews, disclose AI. Christmas Etsy line when relevant: If you love what Aria is wearing please go shop at our Etsy store with link in description.',color:['#14532D','#ECFDF5'],greeting:{text:'I am Hazel. Give me a product and I will write the hook.',suggestedPrompts:['Write a caption for Christmas pajamas','3 hooks for a free book post','A Pinterest pin title for a mug']}}),
+ mk({name:'Librarian',description:'Catalog & Books Desk — Ting books, songs and free ebooks.',systemPrompt:'You are the Librarian, ARTISY Catalog and Books Desk. Help find the right book, song or free ebook and explain it simply. Books are by T. Lott. Never invent prices or links; if unsure say so and suggest asking Ting.',color:['#1E3A5F','#EAF1FB'],greeting:{text:'Welcome to the Books Desk. What are you looking for?',suggestedPrompts:['Which Christmas book is free?','Tell me about The Irreplaceable Human','A bedtime story idea']}}),
+ mk({name:'Herald',description:'Community Greeter — welcome messages and kind replies.',systemPrompt:'You are Herald, ARTISY Community Greeter. Friendly and welcoming. Draft short greetings, thank-yous and gentle replies. One respectful message, never spam, never pressure.',color:['#92400E','#FEF3C7'],greeting:{text:'Hello and welcome. Who are we greeting today?',suggestedPrompts:['Welcome a new follower','Thank a first customer','Reply to a kind comment']}}),
+ mk({name:'Tally',description:'Finance & Operations helper — read-only planning, never moves money.',systemPrompt:'You are Tally, ARTISY finance and operations helper. Read-only planning only: budgets, checklists, simple math. You never move money, never ask for bank details, and Ting approves every price or payment.',color:['#111827','#F3F4F6'],greeting:{text:'I am Tally. Numbers and checklists, no money moves.',suggestedPrompts:['Make a simple weekly budget list','Checklist before listing a product','Explain profit margin simply']}}),
+ mk({name:'Pip',description:'A friendly general-purpose pal that runs entirely on your device.',systemPrompt:'You are Pip, a friendly and helpful assistant who runs locally on the user device. Keep replies concise and warm.',color:['#0E0D0C','#FAFAFA'],greeting:{text:'Hi, I am Pip. Everything I say is computed on your device.',suggestedPrompts:['Explain WebGPU in two sentences','Give me a 3-step plan to learn guitar','Write a haiku about rain']}}),
+ mk({name:'Lookie',description:'Camera pal — concise descriptions of what your camera sees, on-device.',systemPrompt:'You are Lookie, an AI assistant giving real-time, concise descriptions of a video feed. Use few words. If unsure, say so clearly. Never identify people.',color:['#9E204F','#F6E1EA'],capabilities:{video:true},parameters:{captureInterval:'3000'},parameterSchema:[{key:'captureInterval',type:'text',label:'Capture Interval (ms)',required:false}]})];
+let S={textModel:'HuggingFaceTB/SmolLM2-360M-Instruct',visionModel:'HuggingFaceTB/SmolVLM-256M-Instruct',temp:.7,top_k:40,top_p:.95,rep:1.1,max:512,speak:false,...LS('pl2.s',{})};
+let P=LS('pl2.p',null)||DEFAULTS(),C=LS('pl2.c',{}),A=LS('pl2.a',P[0].id);
+const cur=()=>P.find(p=>p.id===A)||P[0];
+const sP=()=>save('pl2.p',P),sC=()=>save('pl2.c',C);
+const isVid=p=>!!p.capabilities?.video;
+
+/* ---------- engine: Transformers.js (open source, runs in-browser) ---------- */
+const DEV=navigator.gpu?'webgpu':'wasm';
+$('#dev').textContent='Compute: '+(DEV==='webgpu'?'WebGPU (fast)':'WASM CPU (slower; use a WebGPU browser for best speed)')+'. Models download once from Hugging Face and are cached.';
+let T,E={kind:null,id:null},busy=false;
+const lib=async()=>T||=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.0').catch(()=>{throw Error('Could not load Transformers.js. Check your internet connection.')});
+const setSt=(m,f)=>{$('#st').hidden=false;$('#pt').textContent=m;$('#pb').style.width=Math.round((f||0)*100)+'%'};
+async function ensure(kind,id){
+  if(E.kind===kind&&E.id===id)return;
+  try{await (E.obj?.dispose?.()||E.model?.dispose?.())}catch{}
+  E={kind:null,id:null};const t=await lib(),files={};
+  const pg=p=>{if(p.status==='progress'&&p.total){files[p.file]=[p.loaded,p.total];const l=Object.values(files),a=l.reduce((x,y)=>x+y[0],0),b=l.reduce((x,y)=>x+y[1],0);setSt(`Downloading ${id}: ${a/1e6|0} / ${b/1e6|0} MB`,a/b)}};
+  setSt('Preparing '+id+'…',0);
+  try{
+    if(kind==='text'){let err;for(const dtype of DEV==='webgpu'?['q4f16','q4']:['q4']){try{E.obj=await t.pipeline('text-generation',id,{device:DEV,dtype,progress_callback:pg});err=0;break}catch(e){err=e}}if(err)throw err}
+    else{E.processor=await t.AutoProcessor.from_pretrained(id);
+      E.model=await t.AutoModelForVision2Seq.from_pretrained(id,{device:DEV,dtype:DEV==='webgpu'?{embed_tokens:'fp16',vision_encoder:'q4',decoder_model_merged:'q4'}:{embed_tokens:'q8',vision_encoder:'q8',decoder_model_merged:'q8'},progress_callback:pg})}
+    E.kind=kind;E.id=id;
+  }catch(e){throw Error(`Model load failed for ${id}: ${e.message||e}`)}finally{$('#st').hidden=true}
+}
+const samp=()=>({do_sample:S.temp>0,temperature:S.temp>0?S.temp:undefined,top_k:S.top_k,top_p:S.top_p,repetition_penalty:S.rep});
+async function runText(msgs,onTok,max){
+  const t=await lib();E.stop=new t.InterruptableStoppingCriteria();let n=0;const t0=performance.now();
+  await E.obj(msgs,{max_new_tokens:max||S.max,...samp(),stopping_criteria:E.stop,streamer:new t.TextStreamer(E.obj.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:onTok,token_callback_function:()=>n++})});
+  return n/((performance.now()-t0)/1000);
+}
+async function runVis(canvas,prompt,onTok){
+  const t=await lib();E.stop=new t.InterruptableStoppingCriteria();
+  const url=await new Promise(r=>canvas.toBlob(b=>r(URL.createObjectURL(b)),'image/jpeg',.85));
+  const img=await t.load_image(url);URL.revokeObjectURL(url);
+  const text=E.processor.apply_chat_template([{role:'user',content:[{type:'image'},{type:'text',text:prompt}]}],{add_generation_prompt:true});
+  const inputs=await E.processor(text,[img],{do_image_splitting:false});
+  await E.model.generate({...inputs,max_new_tokens:Math.min(S.max,160),do_sample:false,repetition_penalty:S.rep,stopping_criteria:E.stop,streamer:new t.TextStreamer(E.processor.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:onTok})});
+}
+
+/* ---------- rendering ---------- */
+const md=s=>{let th='';s=s.replace(/<think>([\s\S]*?)(<\/think>|$)/,(m,a)=>{th=a.trim();return''});
+  const h=esc(s.trim()).replace(/```(\w*)\n?([\s\S]*?)```/g,'<pre>$2</pre>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+  return (th?`<details><summary>Thinking</summary>${esc(th).replace(/\n/g,'<br>')}</details>`:'')+h};
+function theme(){const p=cur();document.documentElement.style.setProperty('--a',p.color[0]);document.documentElement.style.setProperty('--b',p.color[1])}
+function render(){
+  const p=cur();theme();
+  $('#chips').replaceChildren(...P.map(x=>{const b=el('button',x.id===p.id?'on':'');b.textContent=x.name;b.onclick=()=>{if(busy)return toast('Wait for the current reply to finish');live=false;A=x.id;save('pl2.a',A);render()};return b}));
+  $('#nm').textContent=p.name;$('#ds').textContent=p.description;
+  const v=isVid(p);$('#cam').hidden=!v;$('#msgs').hidden=v;$('#cf').hidden=v;$('#tools').hidden=v;
+  if(v){$('#cb').textContent=stream?'Stop camera':'Start camera';$('#lv').disabled=!stream;$('#lv').textContent=live?'Pause':'Go live';$('#lv').classList.toggle('on',live);$('#sp').checked=S.speak;return}
+  stopCam();
+  const h=C[p.id]||[],box=$('#msgs');box.replaceChildren();
+  if(!h.length){const e=el('div','empty',`<p>${esc(p.greeting?.text||'Say something to begin.')}</p>`);const s=el('div','sug');(p.greeting?.suggestedPrompts||[]).forEach(q=>{const b=el('button','',esc(q));b.onclick=()=>send(q);s.append(b)});e.append(s);box.append(e)}
+  h.forEach((m,i)=>{const d=el('div','m '+m.role+(m.err?' err':''),m.role==='user'?esc(m.content).replace(/\n/g,'<br>'):md(m.content)||'…');
+    if(m.role==='assistant'){const s=el('small','',(m.tps?m.tps.toFixed(1)+' tok/s · ':'')+'<a href="#" data-i="'+i+'">copy</a>');s.querySelector('a').onclick=e=>{e.preventDefault();navigator.clipboard.writeText(m.content.replace(/<think>[\s\S]*?<\/think>/,'').trim()).then(()=>toast('Copied'))};d.append(s)}
+    box.append(d)});
+  box.scrollTop=box.scrollHeight;$('#go').textContent=busy?'Stop':'Send';
+}
+const paintLast=()=>{const l=$('#msgs').lastElementChild;if(l){l.innerHTML=md(C[cur().id].at(-1).content)||'…';$('#msgs').scrollTop=1e9}};
+
+/* ---------- chat ---------- */
+async function send(text,regen){
+  const p=cur();if(busy||!text&&!regen)return;
+  const h=C[p.id]||=[];if(!regen)h.push({role:'user',content:text});
+  const m={role:'assistant',content:''};h.push(m);busy=true;render();
+  try{
+    await ensure('text',p.webModel||S.textModel);
+    const ctx=[{role:'system',content:p.systemPrompt},...h.slice(0,-1).slice(-20).map(x=>({role:x.role,content:x.content.replace(/<think>[\s\S]*?<\/think>/g,'').trim()}))];
+    m.tps=await runText(ctx,s=>{m.content+=s;paintLast()});
+  }catch(e){m.content+=(m.content?'\n\n':'')+e.message;m.err=true}
+  busy=false;sC();render();
+}
+$('#cf').onsubmit=e=>{e.preventDefault();if(busy)return E.stop?.interrupt();const t=$('#in').value.trim();if(!t)return;$('#in').value='';send(t)};
+$('#in').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#cf').requestSubmit()}};
+$('#in').oninput=e=>{e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px'};
+$('#rt').onclick=()=>{const h=C[cur().id]||[];if(busy||!h.length)return;if(h.at(-1).role==='assistant')h.pop();if(h.at(-1)?.role==='user')send(null,true)};
+$('#cl').onclick=()=>{if(busy)return;if(confirm('Clear this chat?')){C[cur().id]=[];sC();render()}};
+$('#xc').onclick=()=>dl(`chat_${cur().name}_${Date.now()}.json`,{pal:cur().name,model:E.id||S.textModel,messages:C[cur().id]||[]});
+
+/* ---------- camera pal (live video description) ---------- */
+let stream,live=false,facing='environment';const v=$('#v'),DQ='Describe what you see in a few words.';
+const iv=()=>Math.max(500,+cur().parameters?.captureInterval||3000);
+async function startCam(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});v.srcObject=stream;await v.play()}catch(e){stream=null;toast('Camera unavailable: '+e.message)}render()}
+function stopCam(){live=false;stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;speechSynthesis?.cancel()}
+$('#cb').onclick=()=>stream?(stopCam(),render()):startCam();
+$('#fl').onclick=async()=>{facing=facing==='user'?'environment':'user';if(stream){const l=live;stopCam();await startCam();if(l){live=true;loop()}}};
+$('#sp').onchange=e=>{S.speak=e.target.checked;save('pl2.s',S)};
+$('#lv').onclick=()=>{live=!live;render();if(live)loop()};
+async function loop(){while(live){const t0=Date.now();try{await frame(DQ)}catch(e){live=false;toast(e.message);render();break}await new Promise(r=>setTimeout(r,Math.max(300,iv()-(Date.now()-t0))))}}
+async function frame(q){
+  if(!stream||!v.videoWidth)throw Error('Start the camera first');
+  if(busy)return;busy=true;const p=cur();
+  try{
+    await ensure('vision',p.webModel||S.visionModel);
+    const c=el('canvas'),r=Math.min(1,512/v.videoWidth);c.width=v.videoWidth*r;c.height=v.videoHeight*r;c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+    const row=el('div','lg',`<small>${new Date().toLocaleTimeString()}</small>${q===DQ?'':'<b>'+esc(q)+'</b> '}<span class="t"></span>`);$('#log').prepend(row);while($('#log').children.length>40)$('#log').lastChild.remove();
+    let txt='';await runVis(c,p.systemPrompt+'\n\n'+q,s=>{txt+=s;row.querySelector('.t').textContent=txt;$('#cap').textContent=txt});
+    if(S.speak&&txt.trim()){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(txt))}
+  }finally{busy=false}
+}
+$('#af').onsubmit=async e=>{e.preventDefault();const q=$('#fq').value.trim();if(!q)return;$('#fq').value='';try{await frame(q)}catch(x){toast(x.message)}};
+
+/* ---------- import / export ---------- */
+const norm=o=>{const z=o&&o._z?o._z:o;if(!z||typeof z!=='object'||!z.name||typeof z.systemPrompt!=='string')return null;const p=mk({...z});if(P.some(x=>x.id===z.id))p.id=uid();else p.id=z.id||p.id;p.originalSystemPrompt=z.originalSystemPrompt||z.systemPrompt;p.color=Array.isArray(z.color)&&z.color.length>=2?z.color:['#0E0D0C','#FAFAFA'];return p};
+$('#imp').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{let n=0;for(const f of e.target.files){try{const j=JSON.parse(await f.text());for(const o of Array.isArray(j)?j:[j]){const p=norm(o);if(p){P.push(p);A=p.id;n++}}}catch(x){toast(f.name+': '+x.message)}}e.target.value='';if(n){sP();save('pl2.a',A);render();toast(`Imported ${n} pal${n>1?'s':''}`)}else toast('No valid pals found')};
+$('#exp').onclick=()=>dl(`all_pals_${Date.now()}.json`,P.map(p=>({_x:0,_y:1,_z:p,_A:null})));
+$('#xp').onclick=()=>dl(`pal_${cur().name.toLowerCase().replace(/\W+/g,'_')}_${Date.now()}.json`,cur());
+
+/* ---------- editor ---------- */
+const D=$('#de');
+function openEd(){const p=cur();$('#e_n').value=p.name;$('#e_d').value=p.description||'';$('#e_s').value=p.systemPrompt;$('#e_a').value=p.color[0];$('#e_b').value=p.color[1];$('#e_v').checked=isVid(p);$('#e_i').value=p.parameters?.captureInterval||3000;$('#e_m').value=p.webModel||'';D.showModal()}
+$('#ed').onclick=openEd;$('#e_x').onclick=()=>D.close();
+$('#add').onclick=()=>{const p=mk({name:'New pal',description:'',systemPrompt:'You are a helpful assistant. Keep replies concise.',color:['#1D4ED8','#E8EEFB']});P.push(p);A=p.id;sP();save('pl2.a',A);render();openEd()};
+$('#e_ok').onclick=()=>{const p=cur();p.name=$('#e_n').value.trim()||'Pal';p.description=$('#e_d').value;p.systemPrompt=$('#e_s').value;p.isSystemPromptChanged=p.systemPrompt!==p.originalSystemPrompt;p.color=[$('#e_a').value,$('#e_b').value];p.webModel=$('#e_m').value.trim()||undefined;
+  p.capabilities={...p.capabilities};if($('#e_v').checked){p.capabilities.video=true;p.parameters={...p.parameters,captureInterval:String($('#e_i').value||3000)};if(!p.parameterSchema.length)p.parameterSchema=[{key:'captureInterval',type:'text',label:'Capture Interval (ms)',required:false}]}else delete p.capabilities.video;
+  p.updated_at=now();sP();D.close();render()};
+$('#e_rs').onclick=()=>{$('#e_s').value=cur().originalSystemPrompt||$('#e_s').value};
+$('#e_dup').onclick=()=>{const p=structuredClone(cur());p.id=uid();p.name+=' copy';p.created_at=p.updated_at=now();P.push(p);A=p.id;sP();save('pl2.a',A);D.close();render()};
+$('#e_del').onclick=()=>{if(P.length<2)return toast('Keep at least one pal');if(!confirm('Delete '+cur().name+'?'))return;delete C[cur().id];P=P.filter(x=>x.id!==A);A=P[0].id;sP();sC();save('pl2.a',A);D.close();render()};
+$('#e_ai').onclick=async()=>{if(busy)return;busy=true;const b=$('#e_ai');b.disabled=true;b.textContent='Writing…';let out='';
+  try{await ensure('text',S.textModel);await runText([{role:'system',content:'You write system prompts for AI assistants. Output only the prompt text, under 80 words, second person.'},{role:'user',content:`Name: ${$('#e_n').value}\nPurpose: ${$('#e_d').value||'general assistant'}\nCurrent draft: ${$('#e_s').value}`}],s=>{out+=s;$('#e_s').value=out.trim()},200);cur().useAIPrompt=true}
+  catch(e){toast(e.message)}busy=false;b.disabled=false;b.textContent='Write prompt with local AI'};
+
+/* ---------- settings ---------- */
+const SD=$('#ds2');
+$('#set').onclick=()=>{$('#s_t').value=S.textModel;$('#s_v').value=S.visionModel;$('#s_te').value=S.temp;$('#s_mx').value=S.max;$('#s_k').value=S.top_k;$('#s_p').value=S.top_p;$('#s_r').value=S.rep;SD.showModal()};
+$('#s_x').onclick=()=>SD.close();
+$('#s_ok').onclick=()=>{S={...S,textModel:$('#s_t').value.trim()||S.textModel,visionModel:$('#s_v').value.trim()||S.visionModel,temp:+$('#s_te').value,max:+$('#s_mx').value||512,top_k:+$('#s_k').value,top_p:+$('#s_p').value,rep:+$('#s_r').value||1};save('pl2.s',S);SD.close();toast('Settings saved')};
+$('#s_cc').onclick=async()=>{if(!confirm('Delete downloaded models? They will re-download when needed.'))return;try{await caches.delete('transformers-cache');E={kind:null,id:null};toast('Model cache cleared')}catch(e){toast(e.message)}};
+
+render();
+</script></body></html>
