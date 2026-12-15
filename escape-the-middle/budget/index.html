@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Budget Platform • 17 Planner Edition</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <h1>AI Budget Platform</h1>
+      <p class="tagline">Shame-free planning + AI-powered wealth moves</p>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-tab="snapshot">1. Snapshot</button>
+      <button class="nav-btn" data-tab="essentials">2. Essentials</button>
+      <button class="nav-btn" data-tab="flexible">3. Flexible</button>
+      <button class="nav-btn" data-tab="goals">4. Goals</button>
+      <button class="nav-btn" data-tab="friction">5. Friction</button>
+      <button class="nav-btn" data-tab="review">6. Review</button>
+      <button class="nav-btn" data-tab="wealth">Wealth Ideas</button>
+      <button class="nav-btn" data-tab="coach">AI Coach</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 1. MONEY SNAPSHOT -->
+    <section id="snapshot" class="tab active">
+      <h2>Money Snapshot</h2>
+      <p class="desc">Record a simple starting picture without judgment.</p>
+      <div class="card">
+        <label>Planning period</label>
+        <input type="text" id="period" placeholder="e.g. Jan 2027 / next 30 days" />
+        <label>Expected take-home income</label>
+        <input type="number" id="income" placeholder="0.00" step="0.01" />
+        <label>Cash available at the start</label>
+        <input type="number" id="cash" placeholder="0.00" step="0.01" />
+        <label>Bills or obligations already due</label>
+        <textarea id="due" rows="3" placeholder="List amounts & due dates..."></textarea>
+        <label>The money question I most need answered is…</label>
+        <textarea id="question" rows="2" placeholder="What do I really need clarity on?"></textarea>
+      </div>
+      <div class="summary" id="snapshot-summary"></div>
+    </section>
+
+    <!-- 2. ESSENTIALS FIRST -->
+    <section id="essentials" class="tab">
+      <h2>Essentials First</h2>
+      <p class="desc">List needs and protect the expenses that keep life stable.</p>
+      <div class="card grid-2">
+        <div>
+          <label>Housing & utilities</label>
+          <input type="number" id="housing" placeholder="0.00" step="0.01" />
+        </div>
+        <div>
+          <label>Food & household basics</label>
+          <input type="number" id="food" placeholder="0.00" step="0.01" />
+        </div>
+        <div>
+          <label>Transportation / work costs</label>
+          <input type="number" id="transport" placeholder="0.00" step="0.01" />
+        </div>
+        <div>
+          <label>Health, medication, care</label>
+          <input type="number" id="health" placeholder="0.00" step="0.01" />
+        </div>
+        <div>
+          <label>Minimum debt / required payments</label>
+          <input type="number" id="debt" placeholder="0.00" step="0.01" />
+        </div>
+      </div>
+      <div class="total-box">Essentials total: <strong id="essentials-total">$0.00</strong></div>
+    </section>
+
+    <!-- 3. FLEXIBLE SPENDING -->
+    <section id="flexible" class="tab">
+      <h2>Flexible Spending</h2>
+      <p class="desc">Give optional categories boundaries before spending happens.</p>
+      <div class="card grid-2">
+        <div>
+          <label>Personal spending allowance</label>
+          <input type="number" id="personal" placeholder="0.00" step="0.01" />
+        </div>
+        <div>
+          <label>Eating out / entertainment limit</label>
+          <input type="number" id="entertainment" placeholder="0.00" step="0.01" />
+        </div>
+        <div>
+          <label>Clothing / household extras</label>
+          <input type="number" id="extras" placeholder="0.00" step="0.01" />
+        </div>
+        <div>
+          <label>Gifts & events amount</label>
+          <input type="number" id="gifts" placeholder="0.00" step="0.01" />
+        </div>
+      </div>
+      <label>A category I can pause if needed is…</label>
+      <input type="text" id="pause-category" placeholder="e.g. takeout, subscriptions, streaming" />
+      <div class="total-box">Flexible total: <strong id="flexible-total">$0.00</strong></div>
+    </section>
+
+    <!-- 4. GOALS AND BUFFERS -->
+    <section id="goals" class="tab">
+      <h2>Goals and Buffers</h2>
+      <p class="desc">Assign money to future needs in small, visible steps.</p>
+      <div class="card">
+        <label>Emergency buffer target & first step</label>
+        <textarea id="emergency" rows="2" placeholder="Target $X → this period put aside $Y"></textarea>
+        <label>Upcoming annual expense</label>
+        <input type="text" id="annual" placeholder="Insurance, taxes, gifts, etc." />
+        <label>Short-term goal & due date</label>
+        <input type="text" id="short-goal" placeholder="Goal + date" />
+        <label>Amount I can set aside this period</label>
+        <input type="number" id="set-aside" placeholder="0.00" step="0.01" />
+        <label>A realistic reason this goal matters is…</label>
+        <textarea id="why-goal" rows="2"></textarea>
+      </div>
+    </section>
+
+    <!-- 5. PLAN FOR FRICTION -->
+    <section id="friction" class="tab">
+      <h2>Plan for Friction</h2>
+      <p class="desc">Create responses for surprises rather than relying on panic.</p>
+      <div class="card">
+        <label>If income changes, I will review…</label>
+        <textarea id="income-change" rows="2"></textarea>
+        <label>If an urgent expense appears, I will pause…</label>
+        <textarea id="urgent" rows="2"></textarea>
+        <label>A trusted person or service I can contact is…</label>
+        <input type="text" id="trusted" />
+        <label>One subscription or fee to verify is…</label>
+        <input type="text" id="subscription" />
+        <label>A bill date I can move or automate is…</label>
+        <input type="text" id="bill-date" />
+      </div>
+    </section>
+
+    <!-- 6. REVIEW AND RESET -->
+    <section id="review" class="tab">
+      <h2>Review and Reset</h2>
+      <p class="desc">Use the numbers to improve the next plan, not punish yourself.</p>
+      <div class="card">
+        <label>What matched the plan?</label>
+        <textarea id="matched" rows="2"></textarea>
+        <label>What cost more and why?</label>
+        <textarea id="cost-more" rows="2"></textarea>
+        <label>Which expense brought real value?</label>
+        <textarea id="value" rows="2"></textarea>
+        <label>What should be reduced, renegotiated, or researched?</label>
+        <textarea id="reduce" rows="2"></textarea>
+        <label>The next review date is…</label>
+        <input type="date" id="next-review" />
+      </div>
+      <div class="actions">
+        <button class="btn primary" onclick="exportData()">Export JSON</button>
+        <button class="btn" onclick="window.print()">Print / PDF</button>
+        <button class="btn danger" onclick="clearData()">Clear all data</button>
+      </div>
+    </section>
+
+    <!-- WEALTH IDEAS -->
+    <section id="wealth" class="tab">
+      <h2>Wealth Ideas Generator</h2>
+      <p class="desc">AI-assisted paths to free cash and grow it. Based on your current snapshot.</p>
+      
+      <div class="card">
+        <h3>1. Free cash first (from your plan)</h3>
+        <ul id="free-cash-list" class="idea-list"></ul>
+      </div>
+
+      <div class="card">
+        <h3>2. High-leverage side income (AI-enhanced)</h3>
+        <div class="idea-grid">
+          <div class="idea">
+            <h4>Digital products</h4>
+            <p>Create once, sell forever: Notion templates, budget trackers, printable planners, AI prompt packs, micro-courses.</p>
+            <p class="meta">Potential: $500–$5k+/mo after setup</p>
+          </div>
+          <div class="idea">
+            <h4>AI-assisted freelancing</h4>
+            <p>Writing, research, design, social content, resume coaching — use AI to 3–5× output while keeping human judgment.</p>
+            <p class="meta">Potential: $1k–$8k+/mo</p>
+          </div>
+          <div class="idea">
+            <h4>Programmatic / niche content</h4>
+            <p>SEO sites, affiliate hubs, paid newsletters in a niche you already understand.</p>
+            <p class="meta">Potential: $1k–$10k+/mo (compounding)</p>
+          </div>
+          <div class="idea">
+            <h4>Automation services</h4>
+            <p>Help local businesses or creators set up simple AI workflows (email, content, customer support).</p>
+            <p class="meta">Potential: $2k–$15k+/mo</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3. Investing the surplus</h3>
+        <ul>
+          <li>High-yield savings / money market for emergency buffer</li>
+          <li>Tax-advantaged accounts (IRA, Roth, 401k, HSA) first</li>
+          <li>Low-cost broad index funds / ETFs for long-term growth</li>
+          <li>Dollar-cost averaging — automate monthly transfers</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>4. System improvements</h3>
+        <ul>
+          <li>Automate bill dates and subscriptions audit every 90 days</li>
+          <li>Negotiate 1–2 recurring costs each review cycle</li>
+          <li>Build a “pause list” of categories you can cut in friction</li>
+          <li>Track one leading metric (e.g. % of income saved/invested)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- AI COACH -->
+    <section id="coach" class="tab">
+      <h2>AI Coach</h2>
+      <p class="desc">Copy any prompt below into ChatGPT / Claude / Gemini / your LiteLLM proxy. The prompts already include your current numbers when available.</p>
+      
+      <div class="card">
+        <h3>Ready-to-use prompts</h3>
+        <div class="prompt-box">
+          <button class="btn small" onclick="copyPrompt('snapshot')">Copy Snapshot + Essentials prompt</button>
+          <pre id="prompt-snapshot"></pre>
+        </div>
+        <div class="prompt-box">
+          <button class="btn small" onclick="copyPrompt('wealth')">Copy Wealth Builder prompt</button>
+          <pre id="prompt-wealth"></pre>
+        </div>
+        <div class="prompt-box">
+          <button class="btn small" onclick="copyPrompt('friction')">Copy Friction / Risk prompt</button>
+          <pre id="prompt-friction"></pre>
+        </div>
+        <div class="prompt-box">
+          <button class="btn small" onclick="copyPrompt('review')">Copy Review & Reset prompt</button>
+          <pre id="prompt-review"></pre>
+        </div>
+      </div>
+
+      <div class="card note">
+        <strong>Cost tip (from our earlier research):</strong> Route simple coaching questions to cheap models (Gemini Flash, DeepSeek, GPT-4o-mini, local Llama via vLLM). Reserve stronger models only for complex scenario planning. Use LiteLLM cost-based routing + Langfuse-style logging so you always know the cost of every insight.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Educational tool only • Not financial advice • Keep data private • Adapt to your life</p>
+    <p>Based on the 17 Budget Planner philosophy • Enhanced with AI cost-optimization patterns</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

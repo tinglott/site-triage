@@ -1,0 +1,19 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17202a;background:#fff8ec;line-height:1.55}
+header{position:sticky;top:0;background:#102a43;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;flex-wrap:wrap;gap:10px;z-index:5}
+header a{color:#fff;text-decoration:none;margin-right:14px}.brand{font-weight:800;letter-spacing:.04em}
+main{max-width:1040px;margin:auto;padding:24px 20px 60px}section{margin:56px 0}
+.hero{text-align:center}.kicker{text-transform:uppercase;letter-spacing:.12em;color:#b7791f;font-weight:700}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08}h1 span{color:#b7791f}h2{font-size:clamp(1.5rem,4vw,2.2rem)}
+.lead{font-size:1.2rem;max-width:760px;margin:auto}.fine{color:#52606d;font-size:.92rem;max-width:760px;margin:14px auto}
+img{max-width:100%;height:auto;border-radius:16px;box-shadow:0 10px 30px #0002;margin-top:24px}
+.btn{display:inline-block;background:#f0b429;color:#102a43;font-weight:800;padding:14px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;margin:6px}
+.btn.ghost{background:#fff;border:2px solid #102a43}.btn.small{padding:8px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card,.module{background:#fff;border:1px solid #e5d9bd;border-radius:16px;padding:18px}
+.module{margin:12px 0}.module summary{cursor:pointer;font-weight:800;font-size:1.08rem}
+.module label{display:block;padding:7px 0;border-top:1px solid #f0e6cf}
+.bar{height:14px;background:#eadfc4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#f0b429;transition:.3s}
+input,select{width:100%;padding:12px;border:1px solid #cbd2d9;border-radius:10px;margin:6px 0 14px;font-size:1rem}
+.gates li{margin:8px 0}.enroll{text-align:center;background:#102a43;color:#fff;padding:36px 20px;border-radius:24px}
+.enroll .fine{color:#d9e2ec}.price{font-size:1.6rem}.price strong{color:#f0b429;font-size:2.4rem}
+footer{text-align:center;padding:28px;color:#52606d}
